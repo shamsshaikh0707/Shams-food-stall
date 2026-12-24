@@ -10,7 +10,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Orders - Shams Food Stall</title>
+    <title>Orders - Shams Restaurant</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -711,7 +711,7 @@
         <div class="brand-logo">🍔</div>
 
         <div>
-            <h1>Shams Food Stall</h1>
+            <h1>Shams Restaurant</h1>
             <span>Admin Orders</span>
         </div>
 
@@ -1619,6 +1619,15 @@ function createOrderHTML(order) {
         String(status).toLowerCase();
 
 
+    const orderType =
+        order.orderType || "Delivery";
+
+
+    const paymentMethod =
+        order.paymentMethod ||
+        (orderType === "Pickup" ? "Pay at Pickup" : "Cash on Delivery");
+
+
     const itemsHTML =
         items.length > 0
             ? items.map(
@@ -1785,7 +1794,15 @@ function createOrderHTML(order) {
                     </h3>
 
                     <p>
-                        ${addressText || "Not provided"}
+                        ${
+                            orderType === "Pickup"
+                                ? "🛍️ Pickup order — customer will collect."
+                                : (addressText || "Not provided")
+                        }
+                        <br>
+                        <strong>Type:</strong> ${escapeHtml(orderType)}
+                        <br>
+                        <strong>Payment:</strong> ${escapeHtml(paymentMethod)}
                     </p>
 
                 </div>
@@ -2168,7 +2185,7 @@ function showBrowserNotification(
     ) {
 
         new Notification(
-            "Shams Food Stall",
+            "Shams Restaurant",
             {
                 body:
                     `${count} new order${
@@ -2195,7 +2212,7 @@ function showBrowserNotification(
                     ) {
 
                         new Notification(
-                            "Shams Food Stall",
+                            "Shams Restaurant",
                             {
                                 body:
                                     `${count} new order${
