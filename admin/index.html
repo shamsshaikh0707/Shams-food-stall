@@ -461,7 +461,9 @@
             margin-bottom: 7px;
         }
 
-        .form-group input {
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
             padding: 12px 14px;
             border: 1.5px solid var(--border);
@@ -973,6 +975,29 @@
             </div>
 
 
+            <div class="form-grid" style="margin-top:16px;">
+
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <input type="text" id="productDescription" placeholder="Short, tasty description">
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <input type="text" id="productCategory" placeholder="Biryani, Burgers, Drinks...">
+                </div>
+
+                <div class="form-group">
+                    <label for="productIsVeg">Veg / Non-Veg</label>
+                    <select id="productIsVeg">
+                        <option value="">Not specified</option>
+                        <option value="true">🟢 Vegetarian</option>
+                        <option value="false">🔴 Non-Vegetarian</option>
+                    </select>
+                </div>
+
+            </div>
+
             <div class="availability">
 
                 <label>
@@ -984,6 +1009,17 @@
                     >
 
                     Product Available
+
+                </label>
+
+                <label style="margin-left:22px;">
+
+                    <input
+                        type="checkbox"
+                        id="productFeatured"
+                    >
+
+                    ⭐ Featured Dish
 
                 </label>
 
@@ -1182,7 +1218,7 @@
 
         button.textContent =
             isOpen
-                ? "🔴 Restaurant is Closed"
+                ? "🔴 Close Restaurant"
                 : "🟢 Open Restaurant";
 
 
@@ -1689,6 +1725,11 @@
                                     ₹${price.toFixed(2)}
                                 </div>
 
+                            <div style="color:var(--muted);font-size:13px;margin-top:6px;line-height:1.55;">
+                                ${product.featured ? "⭐ Featured · " : ""}${escapeHtml(product.category || "")}${product.isVeg === true ? " · 🟢 Veg" : product.isVeg === false ? " · 🔴 Non-Veg" : ""}
+                                ${product.description ? "<br>" + escapeHtml(product.description) : ""}
+                            </div>
+
 
                                 <div class="product-actions">
 
@@ -1758,6 +1799,11 @@
         document.getElementById(
             "productAvailable"
         ).checked = true;
+
+        document.getElementById("productDescription").value = "";
+        document.getElementById("productCategory").value = "";
+        document.getElementById("productIsVeg").value = "";
+        document.getElementById("productFeatured").checked = false;
 
 
         document.getElementById(
@@ -1835,6 +1881,19 @@
         ).checked =
             product.available !== false;
 
+        document.getElementById("productDescription").value =
+            product.description || "";
+
+        document.getElementById("productCategory").value =
+            product.category || "";
+
+        document.getElementById("productIsVeg").value =
+            product.isVeg === true ? "true" :
+            product.isVeg === false ? "false" : "";
+
+        document.getElementById("productFeatured").checked =
+            product.featured === true;
+
 
         document.getElementById(
             "productForm"
@@ -1910,6 +1969,9 @@
         }
 
 
+        const isVegValue =
+            document.getElementById("productIsVeg").value;
+
         const data = {
 
             name,
@@ -1918,7 +1980,19 @@
 
             available,
 
-            image
+            image,
+
+            description:
+                document.getElementById("productDescription").value.trim(),
+
+            category:
+                document.getElementById("productCategory").value.trim(),
+
+            isVeg:
+                isVegValue === "" ? null : isVegValue === "true",
+
+            featured:
+                document.getElementById("productFeatured").checked
 
         };
 
@@ -2145,6 +2219,11 @@
         document.getElementById(
             "productAvailable"
         ).checked = true;
+
+        document.getElementById("productDescription").value = "";
+        document.getElementById("productCategory").value = "";
+        document.getElementById("productIsVeg").value = "";
+        document.getElementById("productFeatured").checked = false;
 
 
         document.getElementById(
